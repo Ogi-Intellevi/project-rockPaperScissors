@@ -1,4 +1,4 @@
-function getHumanChoice () {
+function getHumanChoice() {
     let choice = prompt("Enter rock, paper or scissors: ");
 
     choice = choice.toLowerCase();
@@ -11,17 +11,17 @@ function getHumanChoice () {
     }
 }
 
-function getComputerChoice () {
+function getComputerChoice() {
     let choiceNumber = Math.floor(Math.random() * 3);    
 
     if(choiceNumber == 0){
-        console.log("Computer chose rock");
+        console.log("\nComputer chose rock");
         return "rock";
     }else if(choiceNumber == 1) {
-        console.log("Computer chose paper");
+        console.log("\nComputer chose paper");
         return "paper";
     }else if(choiceNumber == 2) {
-        console.log("Computer chose scissors");
+        console.log("\nComputer chose scissors");
         return "scissors";
     }else {
         console.log("Randomizing error!");
@@ -32,7 +32,7 @@ function getComputerChoice () {
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound (humanChoice, computerChoice) {
+function playRound(humanChoice, computerChoice) {
 
     if(humanChoice == "rock" && computerChoice == "paper") {
         computerScore++;
@@ -60,7 +60,20 @@ function playRound (humanChoice, computerChoice) {
 
 }
 
-let humanSelection = getHumanChoice();
-let computerSelection = getComputerChoice();
+function playGame() {
 
-playRound(humanSelection,computerSelection);
+        while(humanScore < 5 && computerScore < 5){
+            playRound(getHumanChoice(),getComputerChoice());
+        }
+
+        if(humanScore > computerScore){
+            console.log("\nYou won! Final score is " + humanScore + " : " + computerScore);
+        }else {
+            console.log("\nYou lost! Final score is " + humanScore + " : " + computerScore);
+        }
+
+}
+
+playGame();
+
+
